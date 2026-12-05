@@ -1,0 +1,221 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Uru 💜</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  font-family: Georgia, serif;
+  background: linear-gradient(135deg, #eadcff, #fce4f3, #d9c5ff);
+  color: #76549c;
+}
+
+.card {
+  width: 90%;
+  max-width: 500px;
+  padding: 35px 20px;
+  border-radius: 30px;
+  background: #ffffffa8;
+  box-shadow: 0 15px 50px #8e6bb344;
+  border: 1px solid white;
+  position: relative;
+  z-index: 2;
+}
+
+h1 {
+  font-size: 48px;
+  margin: 20px 0;
+}
+
+p {
+  font-size: 18px;
+  line-height: 1.7;
+}
+
+button {
+  margin-top: 25px;
+  padding: 15px 28px;
+  border: none;
+  border-radius: 30px;
+  background: linear-gradient(120deg,#a47bd1,#d28bbd);
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.bouquet {
+  font-size: 85px;
+  margin: 25px 0;
+  display: none;
+  animation: appear 1.5s ease;
+}
+
+.message {
+  display: none;
+  animation: appear 2s ease;
+}
+
+.message h2 {
+  margin: 15px 0;
+  font-size: 27px;
+}
+
+.message p {
+  font-size: 23px;
+  color: #a34c91;
+  font-weight: bold;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(30px) scale(.8);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.flower {
+  position: fixed;
+  top: -40px;
+  pointer-events: none;
+  animation: fall linear forwards;
+  z-index: 1;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(110vh) rotate(720deg);
+    opacity: 0;
+  }
+}
+
+.small {
+  font-size: 13px;
+  margin-top: 25px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+  <p>✨ A little surprise for someone special ✨</p>
+
+  <h1>For Uru 💜</h1>
+
+  <p>
+    Someone as beautiful as you deserves
+    something beautiful too. 🌷
+  </p>
+
+  <button onclick="openGift()">
+    Open Your Gift 🎁
+  </button>
+
+  <div class="bouquet" id="bouquet">
+    💐🌷🌹🌸
+  </div>
+
+  <div class="message" id="message">
+
+    <h2>For My Cutie Uru 💗</h2>
+
+    <p>
+      Beauty beauty you are myyyy
+      cutieeee 🫠🫠💗💗
+    </p>
+
+    <h2>🌷💜🌷</h2>
+
+    <p>With love, Mikey ❤️</p>
+
+  </div>
+
+  <p class="small" id="footer">
+    Made with love by Mikey ✨
+  </p>
+
+</div>
+
+<script>
+
+let opened = false;
+
+function makeFlower() {
+
+  const flower = document.createElement("div");
+
+  const flowers = [
+    "🌸","🌷","💜","🌹","🌺","✨"
+  ];
+
+  flower.className = "flower";
+
+  flower.innerText =
+    flowers[Math.floor(Math.random() * flowers.length)];
+
+  flower.style.left = Math.random() * 100 + "vw";
+
+  flower.style.fontSize =
+    (15 + Math.random() * 20) + "px";
+
+  flower.style.animationDuration =
+    (4 + Math.random() * 5) + "s";
+
+  document.body.appendChild(flower);
+
+  setTimeout(() => flower.remove(), 9000);
+}
+
+function openGift() {
+
+  if (!opened) {
+
+    opened = true;
+
+    document.getElementById("bouquet").style.display = "block";
+
+    document.getElementById("message").style.display = "block";
+
+    document.querySelector("button").innerText =
+      "More Flowers 💐";
+
+    document.getElementById("footer").innerText =
+      "Hope this makes you smile, Uru 💗";
+
+    for (let i = 0; i < 40; i++) {
+      setTimeout(makeFlower, i * 120);
+    }
+
+  } else {
+
+    for (let i = 0; i < 20; i++) {
+      setTimeout(makeFlower, i * 100);
+    }
+
+  }
+}
+
+</script>
+
+</body>
+</html>
